@@ -1,0 +1,27 @@
+@if (diffRequest) {
+  <div class="diff-viewer-overlay">
+    <div class="diff-viewer-container">
+      <div class="diff-viewer-header">
+        <div class="file-info">
+          <span class="file-icon">📝</span>
+          <span class="file-path">{{ diffRequest.filePath }}</span>
+        </div>
+        <div class="diff-actions">
+          <button class="btn-reject" (click)="reject()">✕ Reject</button>
+          <button class="btn-accept" (click)="accept()">✓ Accept</button>
+        </div>
+      </div>
+
+      @if (diffRequest.description) {
+        <div class="diff-description">
+          {{ diffRequest.description }}
+        </div>
+      }
+
+      <div class="diff-editor-container">
+        <div #diffContainer class="monaco-diff-container"></div>
+      </div>
+    </div>
+  </div>
+}
+

@@ -1,0 +1,41 @@
+<div class="welcome-container">
+  <div class="welcome-content">
+    <div class="header">
+      <h1 class="title">ADK Desktop</h1>
+      <p class="subtitle">Agent Development Kit</p>
+    </div>
+
+    <div class="api-key-section">
+      <label for="api-key">Gemini API Key</label>
+      <input
+        type="password"
+        id="api-key"
+        [(ngModel)]="apiKey"
+        placeholder="Enter your Gemini API key"
+        class="api-key-input"
+      />
+      <p class="api-key-hint">Required to run agents and use AI assistance</p>
+      @if (error) {
+        <p class="error-message">{{ error }}</p>
+      }
+    </div>
+
+    <div class="actions">
+      <button class="action-button" (click)="openAgent()">
+        <div class="icon">📂</div>
+        <div class="action-text">
+          <h2>Open Agent</h2>
+          <p>Open an existing agent project</p>
+        </div>
+      </button>
+
+      <button class="action-button" (click)="createAgent()">
+        <div class="icon">✨</div>
+        <div class="action-text">
+          <h2>Create New Agent</h2>
+          <p>Start a new agent project</p>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>

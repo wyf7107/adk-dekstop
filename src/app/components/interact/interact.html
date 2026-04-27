@@ -1,0 +1,21 @@
+<div class="interact-container">
+  @if (loading) {
+    <div class="interact-content">
+      <h2>Starting ADK Web Server...</h2>
+      <p>Please wait while the server starts up.</p>
+    </div>
+  } @else if (error) {
+    <div class="interact-content error">
+      <h2>Error</h2>
+      <p>{{ error }}</p>
+      <button (click)="startAdkWeb()" class="retry-btn">Retry</button>
+    </div>
+  } @else if (webUrl) {
+    <iframe #webFrame [src]="webUrl" class="adk-web-frame"></iframe>
+  } @else {
+    <div class="interact-content">
+      <h2>No Workspace Selected</h2>
+      <p>Please select a workspace to interact with your agent.</p>
+    </div>
+  }
+</div>

@@ -1,0 +1,62 @@
+<div class="main-layout">
+  <div class="tab-bar">
+    <button class="back-btn" (click)="goBack()" title="Back to Welcome">
+      ← Back
+    </button>
+    <div class="tabs-container">
+      <button
+        class="tab"
+        [class.active]="activeTab === 'build'"
+        (click)="switchTab('build')"
+      >
+        Build
+      </button>
+      <button
+        class="tab"
+        [class.active]="activeTab === 'interact'"
+        (click)="switchTab('interact')"
+      >
+        Interact
+      </button>
+      <button
+        class="tab"
+        [class.active]="activeTab === 'evaluate'"
+        (click)="switchTab('evaluate')"
+      >
+        Test/Evaluate
+      </button>
+      <button
+        class="tab"
+        [class.active]="activeTab === 'deploy'"
+        (click)="switchTab('deploy')"
+      >
+        Deploy
+      </button>
+    </div>
+  </div>
+
+  <div class="tab-content">
+    <div [style.display]="activeTab === 'build' ? 'contents' : 'none'">
+      @if (workspacePath) {
+        <app-editor [workspacePath]="workspacePath"></app-editor>
+      }
+    </div>
+    <div [style.display]="activeTab === 'interact' ? 'contents' : 'none'">
+      <app-interact [workspacePath]="workspacePath || undefined"></app-interact>
+    </div>
+    <div [style.display]="activeTab === 'evaluate' ? 'contents' : 'none'">
+      <div class="placeholder-content">
+        <h2>Test/Evaluate</h2>
+        <p>Run evaluations and tests for your agents.</p>
+        <p class="coming-soon">Coming soon...</p>
+      </div>
+    </div>
+    <div [style.display]="activeTab === 'deploy' ? 'contents' : 'none'">
+      <div class="placeholder-content">
+        <h2>Deploy</h2>
+        <p>Deploy your agents to production.</p>
+        <p class="coming-soon">Coming soon...</p>
+      </div>
+    </div>
+  </div>
+</div>

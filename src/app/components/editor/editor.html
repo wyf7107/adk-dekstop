@@ -1,0 +1,62 @@
+<div class="editor-container">
+  <!-- Top bar with workspace path -->
+  <div class="top-bar">
+    <span class="workspace-path">{{ workspacePath }}</span>
+    <button class="agents-cli-toggle" (click)="toggleAgentsCli()" title="Toggle Agents CLI">
+      <span class="icon">✨</span>
+      Agents CLI
+    </button>
+  </div>
+
+  <div class="editor-layout">
+    <!-- Sidebar with file tree -->
+    <div class="sidebar">
+      @if (workspacePath) {
+        <app-file-tree [workspacePath]="workspacePath"></app-file-tree>
+      }
+    </div>
+
+    <!-- Main editor area -->
+    <div class="main-editor">
+    @if (!activeFile) {
+      <div class="empty-state">
+        <div class="empty-content">
+          <h2>No File Open</h2>
+          <p>Select a file from the sidebar to start editing</p>
+        </div>
+      </div>
+    } @else {
+      <!-- File tabs -->
+      <div class="tabs">
+        @for (file of openFiles; track file.path) {
+          <div
+            class="tab"
+            [class.active]="file.path === activeFile.path"
+            (click)="setActiveFile(file.path)"
+          >
+            <span class="tab-name">{{ file.name }}</span>
+            @if (file.isDirty) {
+              <span class="dirty-indicator">●</span>
+            }
+            <button class="close-btn" (click)="closeFile($event, file.path)">
+              ✕
+            </button>
+          </div>
+        }
+      </div>
+
+      <!-- Monaco Editor -->
+      <div class="editor-wrapper">
+        <div #editorContainer class="monaco-container"></div>
+      </div>
+    }
+    </div>
+
+    <!-- Agents CLI Panel -->
+    @if (showAgentsCli) {
+      <div class="agents-cli-panel">
+        <app-agents-cli [workspacePath]="workspacePath"></app-agents-cli>
+      </div>
+    }
+  </div>
+</div>

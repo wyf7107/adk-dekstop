@@ -1,0 +1,63 @@
+<div class="agents-cli-container">
+  <div class="agents-cli-header">
+    <h3>✨ Agents CLI Assistant</h3>
+    <div class="status-badge">AI-Powered</div>
+  </div>
+
+  <div class="messages-container">
+    @for (message of messages; track message.timestamp) {
+      <div class="message" [class]="'message-' + message.type">
+        @if (message.type !== 'user') {
+          <div class="message-header">
+            <span class="message-type">
+              @if (message.type === 'system') { 🔧 System }
+              @if (message.type === 'assistant') { 🤖 Assistant }
+              @if (message.type === 'command') { ⚡ Command }
+            </span>
+            <span class="message-time">{{ message.timestamp.toLocaleTimeString() }}</span>
+          </div>
+        }
+        <div class="message-content" [innerHTML]="formatMessage(message.content)"></div>
+      </div>
+    }
+    @if (isLoading) {
+      <div class="message message-assistant">
+        <div class="message-header">
+          <span class="message-type">🤖 Assistant</span>
+        </div>
+        <div class="message-content typing-indicator">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="input-container">
+    <textarea
+      [(ngModel)]="userInput"
+      (keydown)="handleKeyDown($event)"
+      [disabled]="isLoading || !apiKey"
+      placeholder="Ask me anything about building agents... (Press Enter to send, Shift+Enter for new line)"
+      rows="3"
+    ></textarea>
+    <button
+      (click)="sendMessage()"
+      [disabled]="!userInput.trim() || isLoading || !apiKey"
+    >
+      @if (isLoading) {
+        <span>...</span>
+      } @else {
+        <span>Send</span>
+      }
+    </button>
+  </div>
+
+  <!-- Diff Viewer Overlay -->
+  @if (currentDiffRequest) {
+    <app-diff-viewer
+      [diffRequest]="currentDiffRequest"
+      (onAccept)="acceptDiff()"
+      (onReject)="rejectDiff()"
+    ></app-diff-viewer>
+  }
+</div>

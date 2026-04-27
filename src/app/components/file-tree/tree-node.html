@@ -1,0 +1,35 @@
+<div class="tree-node">
+  <div
+    class="node-label"
+    [style.padding-left.px]="16 + (level * 16)"
+    (click)="handleClick(node)"
+  >
+    <span class="expand-icon">
+      @if (node.is_directory) {
+        {{ isExpanded(node.path) ? '▼' : '▶' }}
+      } @else {
+        <span class="spacer"></span>
+      }
+    </span>
+    <span class="icon">
+      @if (node.is_directory) {
+        📁
+      } @else {
+        📄
+      }
+    </span>
+    <span class="name">{{ node.name }}</span>
+  </div>
+
+  @if (node.is_directory && node.children) {
+    <div class="children">
+      @for (child of node.children; track child.path) {
+        <app-tree-node
+          [node]="child"
+          [level]="level + 1"
+          [expandedDirs]="expandedDirs"
+        ></app-tree-node>
+      }
+    </div>
+  }
+</div>

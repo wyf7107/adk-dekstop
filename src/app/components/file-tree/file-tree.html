@@ -1,0 +1,23 @@
+<div class="file-tree">
+  <div class="tree-header">
+    <span class="folder-name">{{ workspaceName }}</span>
+  </div>
+
+  <div class="tree-content">
+    @if (loading) {
+      <div class="loading">Loading files...</div>
+    } @else if (error) {
+      <div class="error">{{ error }}</div>
+    } @else {
+      <div class="tree-items">
+        @for (node of fileTree; track node.path) {
+          <app-tree-node
+            [node]="node"
+            [level]="0"
+            [expandedDirs]="expandedDirs"
+          ></app-tree-node>
+        }
+      </div>
+    }
+  </div>
+</div>
